@@ -86,12 +86,13 @@ resource "azurerm_kubernetes_cluster" "novalisaks99" {
   dns_prefix          = "novalisaks99"
   sku_tier            = "Free"
 
-  default_node_pool {
-    name           = "default"
-    node_count     = 2
-    vm_size        = var.aks_node_size
-    vnet_subnet_id = azurerm_subnet.novalis_subnet_1.id
-  }
+ default_node_pool {
+  name           = "systempool"
+  vm_size        = var.node_vm_size
+  node_count     = var.node_count
+  max_pods       = var.max_pods
+  os_disk_size_gb = var.os_disk_size_gb
+}
 
   node_provisioning_profile {
     mode = "Manual"

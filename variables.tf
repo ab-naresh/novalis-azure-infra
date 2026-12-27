@@ -48,7 +48,26 @@ variable "aks_name" {
   default = "novalisaks99"
 }
 
-variable "aks_node_size" {
-  type    = string
-  default = "Standard_D2as_v6" # Change to "Standard_B2s" if you want 4 GB RAM to save Free Trial credits
+variable "node_vm_size" {
+  description = "AKS node VM size"
+  type        = string
+  default     = "Standard_D2as_v6"
+}
+
+variable "node_count" {
+  description = "Number of AKS nodes"
+  type        = number
+  default     = 2
+}
+
+variable "max_pods" {
+  description = "Maximum pods per node"
+  type        = number
+  default     = 8
+}
+
+variable "os_disk_size_gb" {
+  description = "OS disk size in GB"
+  type        = number
+  default     = 128
 }
